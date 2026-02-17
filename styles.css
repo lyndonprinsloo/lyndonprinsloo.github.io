@@ -1,0 +1,578 @@
+/* Base & Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background-color: #0f1117;
+    color: #d1d5db;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+a {
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: #93c5fd;
+}
+
+/* Header */
+header {
+    background-color: #030712;
+    padding: 80px 0 60px;
+    border-bottom: 1px solid #1f2937;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.profile-photo-header {
+    flex-shrink: 0;
+}
+
+.profile-photo-header img {
+    width: clamp(120px, 20vw, 220px);
+    height: clamp(120px, 20vw, 220px);
+    aspect-ratio: 1 / 1;
+    max-width: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #60a5fa;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    transition: all 0.3s ease;
+}
+
+.profile-photo-header img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 12px 32px rgba(96, 165, 250, 0.35);
+}
+
+.header-text {
+    text-align: center;
+    flex: 1;
+    min-width: 300px;
+}
+
+h1 {
+    font-size: clamp(2.4rem, 6vw, 3.8rem);
+    color: #f3f4f6;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.tagline {
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    color: #9ca3af;
+    margin-bottom: 24px;
+    font-weight: 500;
+}
+
+.contact-bar {
+    font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    color: #9ca3af;
+}
+
+.contact-bar a {
+    color: #60a5fa;
+    transition: color 0.2s;
+}
+
+.contact-bar a:hover {
+    color: #93c5fd;
+}
+
+/* Sections */
+.section {
+    padding: 70px 0;
+    border-bottom: 1px solid #1f2937;
+}
+
+h2 {
+    font-size: 2.25rem;
+    color: #f3f4f6;
+    margin-bottom: 32px;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 70px;
+    height: 4px;
+    background-color: #60a5fa;
+    border-radius: 2px;
+}
+
+h3 {
+    font-size: 1.5rem;
+    color: #f3f4f6;
+    margin-bottom: 10px;
+    line-height: 1.3;
+}
+
+.institution {
+    color: #9ca3af;
+    font-style: italic;
+    margin-bottom: 12px;
+    display: block;
+}
+
+/* Timeline */
+.timeline {
+    position: relative;
+}
+
+.entry {
+    position: relative;
+    padding-left: 220px;
+    margin-bottom: 48px;
+    min-height: 70px;
+}
+
+.entry-date {
+    position: absolute;
+    left: 0;
+    top: 6px;
+    font-size: 0.95rem;
+    color: #9ca3af;
+    width: 200px;
+    text-align: right;
+    padding-right: 28px;
+    line-height: 1.45;
+    font-weight: 500;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+.entry ul {
+    list-style: disc;
+    padding-left: 24px;
+    margin-top: 8px;
+}
+
+.entry ul li {
+    margin-bottom: 8px;
+}
+
+/* Certifications */
+#certifications ul {
+    list-style: none;
+}
+
+#certifications ul li {
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+}
+
+.references {
+    margin-top: 20px;
+    font-style: italic;
+    color: #9ca3af;
+}
+
+/* Technical Foundation */
+#technical-foundation {
+    background-color: #0a0d14;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    margin-top: 28px;
+}
+
+.skill-category h3 {
+    font-size: 1.35rem;
+    color: #60a5fa;
+    margin-bottom: 16px;
+    border-bottom: 2px solid #1f2937;
+    padding-bottom: 8px;
+}
+
+.skill-list {
+    list-style: none;
+    padding: 0;
+}
+
+.skill-list li {
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+    position: relative;
+    padding-left: 28px;
+    color: #d1d5db;
+}
+
+.skill-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #60a5fa;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Current Coursework */
+.current-coursework {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid #1f2937;
+}
+
+.current-coursework h3 {
+    font-size: 1.4rem;
+    color: #93c5fd;
+    margin-bottom: 24px;
+}
+
+.semester-block {
+    margin-bottom: 32px;
+}
+
+.semester-block h4 {
+    font-size: 1.25rem;
+    color: #d1d5db;
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+
+.current-coursework .note {
+    font-size: 0.95rem;
+    color: #9ca3af;
+    font-style: italic;
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* Projects */
+#projects {
+    background-color: #0a0d14;
+}
+
+.section-intro {
+    font-size: 1.05rem;
+    color: #9ca3af;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px 32px;
+    margin-bottom: 32px;
+}
+
+.project-card {
+    background-color: #11151f;
+    border: 1px solid #1f2937;
+    border-radius: 12px;
+    padding: 24px;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: #60a5fa;
+    box-shadow: 0 12px 32px rgba(96, 165, 250, 0.12);
+}
+
+.project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.project-header h3 {
+    font-size: 1.35rem;
+    margin: 0 0 4px 0;
+}
+
+.project-links a.github-link {
+    color: #9ca3af;
+    font-size: 0.92rem;
+    padding: 5px 12px;
+    border: 1px solid #333;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.project-links a.github-link:hover {
+    color: #60a5fa;
+    border-color: #60a5fa;
+    background: rgba(96,165,250,0.08);
+}
+
+.project-desc {
+    flex-grow: 1;
+    margin-bottom: 16px;
+    color: #d1d5db;
+    font-size: 0.98rem;
+    line-height: 1.5;
+}
+
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.project-tech span {
+    background: #1f2937;
+    color: #93c5fd;
+    font-size: 0.82rem;
+    padding: 5px 11px;
+    border-radius: 6px;
+}
+
+.more-projects {
+    text-align: center;
+    font-size: 1.05rem;
+    color: #9ca3af;
+}
+
+.more-projects a {
+    color: #60a5fa;
+    font-weight: 500;
+}
+
+/* Scroll Animation */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Footer */
+footer {
+    background-color: #030712;
+    padding: 40px 0;
+    text-align: center;
+    color: #9ca3af;
+    font-size: 0.95rem;
+    border-top: 1px solid #1f2937;
+}
+
+/* Custom Scrollbar */
+:root {
+    --scroll-track: #0f1117;
+    --scroll-thumb: #333;
+    --scroll-thumb-hover: #555;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--scroll-track);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+    border-radius: 10px;
+    border: 3px solid var(--scroll-track);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--scroll-thumb-hover);
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+
+/* ────────────────────────────────────────────────
+   CV BUTTONS – two side-by-side after Profile
+───────────────────────────────────────────────── */
+.cv-actions {
+    margin-top: 32px;
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.cv-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 28px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.cv-button.download {
+    background-color: #60a5fa;
+    color: white;
+}
+
+.cv-button.download:hover {
+    background-color: #3b82f6;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(96, 165, 250, 0.35);
+}
+
+.cv-button.view {
+    background-color: #1f2937;
+    color: #93c5fd;
+    border: 1px solid #60a5fa;
+}
+
+.cv-button.view:hover {
+    background-color: #2d3748;
+    color: #60a5fa;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(96, 165, 250, 0.2);
+}
+
+.cv-button svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Responsive adjustments for CV buttons */
+@media (max-width: 768px) {
+    .cv-actions {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .cv-button {
+        padding: 10px 24px;
+        font-size: 1rem;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .cv-button {
+        width: 100%;
+    }
+}
+
+/* Responsive – other parts */
+@media (max-width: 1024px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 60px 0 40px;
+    }
+
+    .header-content {
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    .header-text {
+        text-align: center;
+    }
+
+    .entry {
+        padding-left: 0;
+        margin-bottom: 44px;
+    }
+
+    .entry-date {
+        position: static;
+        display: block;
+        width: auto;
+        text-align: left;
+        margin-bottom: 10px;
+        color: #60a5fa;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+
+    h3 {
+        font-size: 1.4rem;
+    }
+
+    .section {
+        padding: 50px 0;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-bar {
+        gap: 12px;
+        font-size: 0.95rem;
+    }
+}
+
+@media (min-width: 1400px) {
+    .profile-photo-header img {
+        width: clamp(180px, 14vw, 260px);
+        height: clamp(180px, 14vw, 260px);
+    }
+
+    h1 {
+        font-size: clamp(3.2rem, 5vw, 4.2rem);
+    }
+}
